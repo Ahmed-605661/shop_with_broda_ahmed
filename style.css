@@ -1,0 +1,612 @@
+/* ===== BACKGROUND IMAGES SOLUTION ===== */
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styling - Centered */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 150, 136, 0.9);
+    color: white;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+/* Footer Styling - Centered */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+footer p {
+    margin: 0.5rem 0;
+}
+
+/* Section Styling with Backgrounds */
+.category {
+    height: 120vh;
+    width: 110%;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.category::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Specific Background Images */
+#cosmetics {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/cosmetics.jpg");
+}
+
+#fashion {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/fashion_wears.jpg");
+}
+
+#school {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/ahmed.jpg");
+}
+
+/* Products Grid - 4 items per row */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Product Card */
+.product-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%; /* Ensure consistent height */
+}
+
+.product-card {
+    background: rgba(255, 255, 255, 0); /* fully transparent */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+}
+/* ===============================
+   Text container overlay for name and price
+   =============================== */
+.product-info {
+    text-align: center;
+    width: 100%;
+    margin-top: auto; /* Push to bottom */
+}
+.product-card h3,
+.product-card .price {
+    margin: 2px 0;
+}
+/* ===============================
+   Text container overlay for name and price
+   =============================== */
+.product-info {
+    background-color: rgba(0, 40, 80, 0.7); /* semi-transparent dark blue */
+    padding: 8px 12px;                     /* space inside the box */
+    border-radius: 6px;                     /* slightly rounded corners */
+    margin-top: auto;                       /* push to bottom of product card */
+    text-align: center;                     /* center text */
+    color: #ffffff;                         /* white text */
+    display: inline-block;                  /* box fits content width */
+    min-width: 100px;                       /* optional: ensure minimum width */
+}
+
+/* Bold the product name and price */
+.product-info h3,
+.product-info .price {
+    margin: 2px 0;
+    font-weight: bold;
+}/* Enhanced Blue Box "Buy Now!" Button */
+.buy-btn, .order-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    width: 100%; /* Full width of product card */
+    max-width: 150px; /* But not too wide */
+    margin: 0.5rem auto 0;
+    text-align: center;
+}
+
+.buy-btn:hover, .order-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation - Centered */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 123, 255, 0.9);
+    position: relative;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== CONTACT MODAL STYLES ===== */
+.modal {
+  display: none;            /* shown by JS */
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content h3 {
+  margin: 0 0 1rem;
+}
+
+.contact-option {
+  display: block;
+  margin: 0.5rem auto;
+  padding: 12px 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.whatsapp-btn {
+  background: #25D366;
+  color: #fff;
+}
+
+.email-btn {
+  background: #007bff;
+  color: #fff;
+}
+
+.contact-option:hover {
+  filter: brightness(0.95);
+}
+
+.close-btn {
+  margin-top: 0.75rem;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #eee;
+  cursor: pointer;
+}
+.close-btn:hover { background: #e0e0e0; }
+
+/* Optional: close on background click cursor hint */
+.modal { cursor: pointer; }
+.modal-content { cursor: default; }
+
+/* ===============================
+   Product & Modal Button Styling
+   =============================== */
+.order-btn {
+  display: inline-block;   /* shrink to text */
+  width: auto;             /* auto width */
+  padding: 8px 16px;       /* small padding */
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.order-btn:hover {
+  background-color: #0056b3;
+}
+
+.contact-option {
+  display: inline-block;
+  width: auto;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.whatsapp-btn {
+  background-color: #25d366;
+  color: white;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1da851;
+}
+
+.email-btn {
+  background-color: #0072c6;
+  color: white;
+}
+
+.email-btn:hover {
+  background-color: #005a9c;
+}
+
+/* Modal content layout */
+.modal-content {
+  display: flex;
+  flex-direction: column; /* vertical layout */
+  align-items: center;    /* center horizontally */
+  gap: 10px;              /* space between buttons */
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 300px;
+  width: 90%;
+  text-align: center;
+}
+
+/* Buttons inside modal */
+.contact-option,
+.close-btn {
+  display: inline-block;
+  width: auto;       /* shrink to text */
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+/* Email button */
+.email-btn {
+  background-color: #0072c6;
+  color: white;
+}
+.email-btn:hover {
+  background-color: #005a9c;
+}
+
+/* WhatsApp button */
+.whatsapp-btn {
+  background-color: #25d366;
+  color: white;
+}
+.whatsapp-btn:hover {
+  background-color: #1da851;
+}
+
+/* Cancel button */
+.close-btn {
+  background-color: #888;
+  color: white;
+  border: none;
+}
+.close-btn:hover {
+  background-color: #555;
+}
+
+/* Modal overlay */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dim background */
+  justify-content: center; /* center horizontally */
+  align-items: center;     /* center vertically */
+  z-index: 1000;
+}
+
+/* Modal content box */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  max-width: 320px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.3s ease-out;
+}
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0); /* transparent */
+  padding: 20px 30px;
+  border-radius: 12px;
+  max-width: 320px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Slide down animation */
+@keyframes slideDown {
+  0% { transform: translateY(-30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Buttons in modal */
+.contact-option,
+.close-btn {
+  display: inline-block;
+  width: auto;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+/* Email button */
+.email-btn {
+  background-color: #0072c6;
+  color: white;
+}
+.email-btn:hover {
+  background-color: #005a9c;
+}
+
+/* WhatsApp button */
+.whatsapp-btn {
+  background-color: #25d366;
+  color: white;
+}
+.whatsapp-btn:hover {
+  background-color: #1da851;
+}
+
+/* Cancel button */
+.close-btn {
+  background-color: #888;
+  color: white;
+  border: none;
+}
+.close-btn:hover {
+  background-color: #555;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 15px 20px;
+    max-width: 90%;
+  }
+  .contact-option,
+  .close-btn {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+}
+ form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+form label {
+  font-weight: bold;
+  font-size: 14px;
+  text-align: left;
+}
+
+form input, 
+form textarea,
+form select {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+}
+
+form button {
+  background: #25d366; /* WhatsApp green */
+  color: white;
+  font-weight: bold;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background: #1da851;
+}
+
+.modal-btn.form {
+  background: #007bff; /* Blue for form */
+  color: white;
+  font-weight: bold;
+}
+.modal-btn.form:hover {
+  background: #0056b3;
+}
+.form-btn {
+  background-color: #ff9800; /* Orange */
+  color: white;
+}
+
+.form-btn:hover {
+  background-color: #e68900;
+}
+/* ===== CONTACT MODAL STYLES ===== */
+.modal {
+  display: none; 
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 12px;
+  max-width: 320px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.3s ease-out;
+}
+
+.contact-option,
+.close-btn {
+  display: inline-block;
+  width: auto;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.whatsapp-btn { background-color: #25d366; color: white; }
+.whatsapp-btn:hover { background-color: #1da851; }
+
+.email-btn { background-color: #0072c6; color: white; }
+.email-btn:hover { background-color: #005a9c; }
+
+.form-btn { background-color: #ff9800; color: white; }
+.form-btn:hover { background-color: #e68900; }
+
+.close-btn { background-color: #888; color: white; border: none; }
+.close-btn:hover { background-color: #555; }
+
+@keyframes slideDown {
+  0% { transform: translateY(-30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

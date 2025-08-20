@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broda Ahmed Online Room</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    /* ... keep your existing header, footer, and other styles ... */
+
+    /* ===== PASTE THIS IN YOUR STYLE TAG - REPLACE EXISTING SECTION/PRODUCT STYLES ===== */
+    /* Section Styling - Modified for Mobile */
+    .category {
+        width: 100%;
+        padding: 1.5rem 1rem;
+        margin: 0;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        overflow: hidden;
+    }
+
+    .category::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+    }
+
+    /* Products Grid - Responsive */
+    .products {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+        width: 95%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1rem 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Mobile Layout Adjustments */
+    @media (max-width: 1024px) {
+        .products {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .products {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+        }
+        .category {
+            background-attachment: scroll;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .products {
+            grid-template-columns: 1fr;
+            padding: 0.5rem;
+        }
+        .category {
+            padding: 1rem 0.5rem;
+            min-height: auto;
+        }
+        .category h2 {
+            font-size: 1.8rem;
+            margin: 0.5rem 0 1rem;
+            position: sticky;
+            top: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem;
+            z-index: 2;
+        }
+    }
+    /* ===== END OF CSS TO PASTE ===== */
+    </style>
+</head>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Broda Ahmed Online Room</h1>
+        <p>Cosmetics • Fashion Wears • School Items</p>
+    </header>
+    <nav>
+        <a href="#cosmetics">Cosmetics</a>
+        <a href="#fashion">Fashion Wears</a>
+        <a href="#school">School Items</a>
+    </nav>
+  <div class="container">
+    <!-- Cosmetics Section -->
+    <div class="category-bg"></div>
+    <section id="cosmetics" class="category">
+      <h2>Cosmetics</h2>
+      <div class="products">
+        <div class="product-card">
+          <img src="shea_butter.jpg" alt="Shea Butter Soap">
+          <h3>Shea Butter Soap</h3>
+          <p class="price">Le 750</p>
+          <button class="order-btn" href="#" onclick="openModal('Shea Butter Soap')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="herbal_antiseptic.jpg" alt="Herbal Antiseptic Soap">
+          <h3>Herbal Antiseptic Soap</h3>
+          <p class="price">Le 200</p>
+          <button class="order-btn" href="#" onclick="openModal('Herbal Antiseptic Soap')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="charcoal_detox.jpg" alt="Charcoal Detox Soap">
+          <h3>Charcoal Detox Soap</h3>
+          <p class="price">Le 65</p>
+          <button class="order-btn" href="#" onclick="openModal('Charcoal Detox Soap')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="body_lotion.jpg" alt="Body Lotion">
+          <h3>Body Lotion</h3>
+          <p class="price">Le 300</p>
+          <button class="order-btn" href="#" onclick="openModal('Body Lotion')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="kids_mild.jpg" alt="Kids Mild Soap">
+          <h3>Kids Mild Soap</h3>
+          <p class="price">Le 180</p>
+          <button class="order-btn" href="#" onclick="openModal('Kids Mild Soap')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="men_foot_wear.jpg" alt="Men Foot Wear">
+          <h3>Men Foot Wear</h3>
+          <p class="price">Le 500</p>
+          <button class="order-btn" href="#" onclick="openModal('Men Foot Wear')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="hair_cream.jpg" alt="Women Hair Cream">
+          <h3>Women Hair Cream</h3>
+          <p class="price">Le 450</p>
+          <button class="order-btn" href="#" onclick="openModal('Women Hair Cream')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="herbal_body_lotion.jpg" alt="Herbal Body Lotion">
+          <h3>Herbal Body Lotion</h3>
+          <p class="price">Le 500</p>
+          <button class="order-btn" href="#" onclick="openModal('Herbal Body Lotion')">Buy Now!</button>
+        </div>
+      </div>
+    </section>
+    <!-- Fashion Wears Section -->
+    <section id="fashion" class="category">
+    
+      <h2>Fashion Wears</h2>
+      <div class="products">
+        <div class="product-card">
+          <img src="women_office_dress.jpg" alt="Women Office Dress">
+          <h3>Women Office Dress</h3>
+          <p class="price">Le 800</p>
+          <button class="order-btn" href="#" onclick="openModal('Women Office Dress')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="men_office_dress.jpg" alt="Men Office Dress">
+          <h3>Men Office Dress</h3>
+          <p class="price">Le 850</p>
+          <button class="order-btn" href="#" onclick="openModal('Men Office Dress')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="party_dress.jpg" alt="Party Dress">
+          <h3>Party Dress</h3>
+          <p class="price">Le 500</p>
+          <button class="order-btn" href="#" onclick="openModal('Party Dress')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="men_casual_outfit.jpg" alt="Men Casual Outfit">
+          <h3>Men Casual Outfit</h3>
+          <p class="price">Le 400</p>
+          <button class="order-btn" href="#" onclick="openModal('Men Casual Outfit')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="couples.jpg" alt="Couple Dress">
+          <h3>Couple Dress</h3>
+          <p class="price">Le 750</p>
+          <button class="order-btn" href="#" onclick="openModal('Couple Dress')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="men_afrikana_dress.jpg" alt="Men Afrikana Dress">
+          <h3>Men Afrikana Dress</h3>
+          <p class="price">Le 650</p>
+          <button class="order-btn" href="#" onclick="openModal('Men Afrikana Dress')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="women's_outfit.jpg" alt="Women Outfit">
+          <h3>Women Outfit</h3>
+          <p class="price">Le 600</p>
+          <button class="order-btn" href="#" onclick="openModal('Women Outfit')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="afrikana.jpg" alt="Afrikana">
+          <h3>Afrikana</h3>
+          <p class="price">Le 280</p>
+          <button class="order-btn" href="#" onclick="openModal('Afrikana')">Buy Now!</button>
+        </div>
+      </div>
+    </section>
+    <!-- School Items Section -->
+    <section id="school" class="category">
+      <h2>School Items</h2>
+      <div class="products">
+        <div class="product-card">
+          <img src="lunch_pack.jpg" alt="Lunch Pack">
+          <h3>Lunch Pack</h3>
+          <p class="price">Le 150</p>
+          <button class="order-btn" href="#" onclick="openModal('Lunch Pack')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="math_set.jpg" alt="Math Set">
+          <h3>Math Set</h3>
+          <p class="price">Le 50</p>
+          <button class="order-btn" href="#" onclick="openModal('Math Set')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="note_books.jpg" alt="Note Books">
+          <h3>Note Books</h3>
+          <p class="price">Le 120</p>
+          <button class="order-btn" href="#" onclick="openModal('Note Books')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="pen_and_pencils.jpg" alt="Pens And Pencils">
+          <h3>Pens And Pencils</h3>
+          <p class="price">Le 50</p>
+          <button class="order-btn" href="#" onclick="openModal('Pens And Pencils')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="school_bag.jpg" alt="School Bag">
+          <h3>School Bag</h3>
+          <p class="price">Le 350</p>
+          <button class="order-btn" href="#" onclick="openModal('School Bag')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="school_shoe.jpg" alt="School Shoe">
+          <h3>School Shoe</h3>
+          <p class="price">Le 200</p>
+          <button class="order-btn" href="#" onclick="openModal('School Shoe')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="nursery_kid_tab.jpg" alt="Nursery Kid Tab">
+          <h3>Nursery Kid Tab</h3>
+          <p class="price">Le 1,200</p>
+          <button class="order-btn" href="#" onclick="openModal('Nursery Kid Tab')">Buy Now!</button>
+        </div>
+        <div class="product-card">
+          <img src="socks.jpg" alt="Socks">
+          <h3>Socks</h3>
+          <p class="price">Le 20</p>
+          <button class="order-btn" href="#" onclick="openModal('Socks')">Buy Now!</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- You can repeat the same "onclick" pattern for all other products -->
+  </div>
+
+  <footer>
+      <p>For more info: call/WhatsApp us @ <a href="https://wa.me/+23280605661">WhatsApp: +23280605661</a> or <a href="https://wa.me/+23232065443">WhatsApp: +23232065443</a></p>
+    <p>Email: <a href="mailto:ahmedsalamkanu661@gmail.com">ahmedsalamkanu661@gmail.com</a></p>
+    <p>Mobile Money & Vult: +23280605661</p>
+    <p>&copy; 2025 Broda Ahmed Online Room. All Rights Reserved.</p>
+  </footer>
+ 
+  
+  <!-- your existing scripts -->
+  <script>
+        let selectedProduct = "";
+        
+        function openModal(productName) {
+            selectedProduct = productName;
+            document.getElementById("contactModal").style.display = "flex";
+            
+            // Update links dynamically with product name
+            document.getElementById("whatsappLink").href = "https://wa.me/23280605661?text=I%20want%20to%20order%20" + encodeURIComponent(productName);
+            document.getElementById("emailLink").href = "mailto:ahmedsalamkanu661@gmail.com?subject=Order%20Request&body=I%20want%20to%20order%20" + encodeURIComponent(productName);
+        }
+        
+        function closeModal() {
+            document.getElementById("contactModal").style.display = "none";
+        }
+    </script>
+    
+    <script src="script.js"></script>
+    <script>
+    // ... your existing JavaScript ...
+
+    /* ===== ADD THIS RIGHT BEFORE </body> ===== */
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set first section as active
+        document.querySelector('#cosmetics').classList.add('active');
+        document.querySelector('nav a[href="#cosmetics"]').classList.add('active');
+        
+        // Handle nav clicks
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                // Remove active classes
+                document.querySelectorAll('.category').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.querySelectorAll('nav a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                
+                // Add active class to target
+                document.querySelector(targetId).classList.add('active');
+                this.classList.add('active');
+                
+                // Smooth scroll
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    });
+    /* ===== END OF ADDED JAVASCRIPT ===== */
+</script>
+ <!-- ... your existing HTML ... -->
+
+  <!-- ===== PASTE THIS RIGHT BEFORE </body> ===== -->
+  <script>
+    // ===== SECTION NAVIGATION FOR MOBILE =====
+    document.addEventListener('DOMContentLoaded', function() {
+        // Show all sections on mobile
+        if (window.innerWidth <= 768) {
+            document.querySelectorAll('.category').forEach(section => {
+                section.style.display = 'block';
+            });
+        }
+        
+        // Navigation click handler
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                // On mobile, just scroll to section
+                if (window.innerWidth <= 768) {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                } 
+                // On desktop, show only selected section
+                else {
+                    document.querySelectorAll('.category').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    document.querySelector(targetId).style.display = 'block';
+                }
+                
+                // Update active nav item
+                document.querySelectorAll('nav a').forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+            // On larger screens, show only active section
+            const activeSection = document.querySelector('.category[style="display: block;"]') || 
+                                 document.querySelector('#cosmetics');
+            document.querySelectorAll('.category').forEach(section => {
+                section.style.display = 'none';
+            });
+            if (activeSection) activeSection.style.display = 'block';
+        } else {
+            // On mobile, show all sections
+            document.querySelectorAll('.category').forEach(section => {
+                section.style.display = 'block';
+            });
+        }
+    });
+  </script>
+   <script>
+        let selectedProduct = "";
+        
+        function openModal(productName) {
+            selectedProduct = productName;
+            document.getElementById("contactModal").style.display = "flex";
+            
+            // Update links dynamically with product name
+            document.getElementById("whatsappLink").href = "https://wa.me/23280605661?text=I%20want%20to%20order%20" + encodeURIComponent(productName);
+            document.getElementById("emailLink").href = "mailto:ahmedsalamkanu661@gmail.com?subject=Order%20Request&body=I%20want%20to%20order%20" + encodeURIComponent(productName);
+        }
+        
+        function closeModal() {
+            document.getElementById("contactModal").style.display = "none";
+        }
+    </script>
+    
+    <script src="script.js"></script>
+  <!-- ===== END OF JAVASCRIPT TO PASTE ===== -->
+  </div>
+  <!-- CONTACT MODAL -->
+<div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal-content">
+    <h3 id="contactTitle">Choose how to order:</h3>
+
+    <a id="whatsappLink" class="contact-option whatsapp-btn" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="emailLink" class="contact-option email-btn" target="_blank" rel="noopener">Email</a>
+    <a id="orderNowLink" class="contact-option form-btn" href="order_form.html" target="_blank">Order Now!</a>
+    <button class="close-btn" type="button" aria-label="Close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+<!-- CONTACT MODAL -->
+<div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal-content">
+    <h3 id="contactTitle">Choose how to order:</h3>
+
+    <a id="whatsappLink" class="contact-option whatsapp-btn" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="emailLink" class="contact-option email-btn" target="_blank" rel="noopener">Email</a>
+    <a id="orderNowLink" class="contact-option form-btn" href="order_form.html" target="_blank">Order Now!</a>
+
+    <button class="close-btn" type="button" aria-label="Close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+</body>
+</html>

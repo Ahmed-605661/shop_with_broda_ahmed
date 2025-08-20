@@ -1,0 +1,187 @@
+/* ===== BACKGROUND IMAGES SOLUTION ===== */
+
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styling - Centered */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 150, 136, 0.9);
+    color: white;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.2rem;
+}
+
+/* Footer Styling - Centered */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+}
+
+footer p {
+    margin: 0.5rem 0;
+}
+
+/* Section Styling with Backgrounds */
+.category {
+    height: 120vh;
+    width: 110%;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.category::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Specific Background Images */
+#cosmetics {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/cosmetics.jpg");
+}
+
+#fashion {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/fashion_wears.jpg");
+}
+
+#school {
+    background-image: url("file:///C:/Users/ahmed/OneDrive/Desktop/broda-ahmed-site/ahmed.jpg");
+}
+
+/* Products Grid - 4 items per row */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Product Card */
+.product-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%; /* Ensure consistent height */
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px; /* Fixed height for images */
+    object-fit: contain; /* Keep aspect ratio */
+    margin-bottom: 0.5rem;
+}
+
+.product-info {
+    text-align: center;
+    width: 100%;
+    margin-top: auto; /* Push to bottom */
+}
+
+/* Enhanced Blue Box "Buy Now!" Button */
+.buy-btn, .order-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    width: 100%; /* Full width of product card */
+    max-width: 150px; /* But not too wide */
+    margin: 0.5rem auto 0;
+    text-align: center;
+}
+
+.buy-btn:hover, .order-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation - Centered */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: rgba(0, 123, 255, 0.9);
+    position: relative;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
